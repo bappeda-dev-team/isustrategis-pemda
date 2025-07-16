@@ -17,6 +17,16 @@ func NewCsfControllerImpl(csfService service.CsfService) *CsfControllerImpl {
 	return &CsfControllerImpl{CsfService: csfService}
 }
 
+// @Summary Create Csf
+// @Description Create Csf
+// @Tags Csf
+// @Accept json
+// @Produce json
+// @Param csf body web.CsfCreateRequest true "Csf"
+// @Success 201 {object} web.WebResponse
+// @Failure 400 {object} web.WebResponse
+// @Failure 500 {object} web.WebResponse
+// @Router /csf [post]
 func (controller *CsfControllerImpl) Create(c echo.Context) error {
 	request := web.CsfCreateRequest{}
 	err := c.Bind(&request)
@@ -45,6 +55,13 @@ func (controller *CsfControllerImpl) Create(c echo.Context) error {
 
 }
 
+// @Summary Update Csf
+// @Description Update Csf
+// @Tags Csf
+// @Accept json
+// @Produce json
+// @Param id path int true "Csf ID"
+// @Param csf body web.CsfUpdateRequest true "Csf"
 func (controller *CsfControllerImpl) Update(c echo.Context) error {
 	request := web.CsfUpdateRequest{}
 	err := c.Bind(&request) // Tambahkan ini untuk bind JSON request ke struct
@@ -84,6 +101,13 @@ func (controller *CsfControllerImpl) Update(c echo.Context) error {
 	})
 }
 
+// @Summary Delete Csf
+// @Description Delete Csf
+// @Tags Csf
+// @Accept json
+// @Produce json
+// @Param csfId path int true "Csf ID"
+// @Success 200 {object} web.WebResponse
 func (controller *CsfControllerImpl) Delete(c echo.Context) error {
 	csfId := c.Param("csfId")
 	csfIdInt, err := strconv.Atoi(csfId)
@@ -110,6 +134,13 @@ func (controller *CsfControllerImpl) Delete(c echo.Context) error {
 	})
 }
 
+// @Summary Find Csf By Id
+// @Description Find Csf By Id
+// @Tags Csf
+// @Accept json
+// @Produce json
+// @Param csfId path int true "Csf ID"
+// @Success 200 {object} web.WebResponse
 func (controller *CsfControllerImpl) FindById(c echo.Context) error {
 	csfId := c.Param("csfId")
 	csfIdInt, err := strconv.Atoi(csfId)
@@ -136,6 +167,13 @@ func (controller *CsfControllerImpl) FindById(c echo.Context) error {
 	})
 }
 
+// @Summary Find All Csf
+// @Description Find All Csf
+// @Tags Csf
+// @Accept json
+// @Produce json
+// @Param pohonId path int true "Pohon ID"
+// @Success 200 {object} web.WebResponse
 func (controller *CsfControllerImpl) FindAll(c echo.Context) error {
 	pohonId := c.Param("pohonId")
 	pohonIdInt, err := strconv.Atoi(pohonId)
