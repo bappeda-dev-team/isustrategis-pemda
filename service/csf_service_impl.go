@@ -224,10 +224,10 @@ func (service *CsfServiceImpl) Delete(ctx context.Context, idPohon int) error {
 		}
 
 		// Hapus alasan kondisi
-		err = service.Repository.DeleteAlasanKondisi(ctx, tx, alasan.Id)
-		if err != nil {
-			return err
-		}
+		// err = service.Repository.DeleteAlasanKondisi(ctx, tx, alasan.Id)
+		// if err != nil {
+		// 	return err
+		// }
 	}
 
 	// Hapus CSF
