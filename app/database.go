@@ -33,9 +33,9 @@ func GetConnection() *sql.DB {
 	if dbUser == "" {
 		missing = append(missing, "DB_USER")
 	}
-	if dbPassword == "" {
-		missing = append(missing, "DB_PASSWORD")
-	}
+	// if dbPassword == "" {
+	// 	missing = append(missing, "DB_PASSWORD")
+	// }
 	if dbHost == "" {
 		missing = append(missing, "DB_HOST")
 	}
